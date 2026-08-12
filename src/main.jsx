@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { createRoot } from "react-dom/client";
 import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Download, Github, Linkedin, Mail, Menu, X, ExternalLink } from "lucide-react";
 import "./styles.css";
 
+const BASE = "/anuj-shukla-portfolio";
 const profile = {
   name: "Anuj Shukla",
   role: "AI / GenAI Engineer",
@@ -11,7 +11,7 @@ const profile = {
   email: "anuj.shukla.bpl1@gmail.com",
   linkedin: "https://www.linkedin.com/in/anuj-shukla-988842196/",
   github: "https://github.com/ArtificialIntelligence-992",
-  resume: "/Anuj_Shukla_Resume.pdf",
+  resume: `${BASE}/Anuj_Shukla_Resume.pdf`,
 };
 
 const skills = [
@@ -23,21 +23,9 @@ const skills = [
 ];
 
 const projects = [
-  {
-    no: "01", title: "ResearchMind AI", type: "Agentic Research Platform",
-    text: "A multi-agent research system built with LangGraph, combining planning, web search, RAG, analysis and writing into one automated workflow.",
-    stack: "LangGraph · LangChain · ChromaDB · FastAPI · Ragas",
-  },
-  {
-    no: "02", title: "Document AI Agent", type: "RAG / LLMOps",
-    text: "A production-focused document assistant using hybrid retrieval, semantic search, re-ranking, observability and evaluation for reliable answers.",
-    stack: "Python · BM25 · ChromaDB · LangSmith · CrossEncoder",
-  },
-  {
-    no: "03", title: "MERN Applications", type: "Full-Stack Development",
-    text: "A collection of full-stack applications with responsive React interfaces, REST APIs, authentication, MongoDB and reusable backend services.",
-    stack: "React · Node.js · Express · MongoDB",
-  },
+  { no: "01", title: "ResearchMind AI", type: "Agentic Research Platform", text: "A multi-agent research system built with LangGraph, combining planning, web search, RAG, analysis and writing into one automated workflow.", stack: "LangGraph · LangChain · ChromaDB · FastAPI · Ragas" },
+  { no: "02", title: "Document AI Agent", type: "RAG / LLMOps", text: "A production-focused document assistant using hybrid retrieval, semantic search, re-ranking, observability and evaluation for reliable answers.", stack: "Python · BM25 · ChromaDB · LangSmith · CrossEncoder" },
+  { no: "03", title: "MERN Applications", type: "Full-Stack Development", text: "A collection of full-stack applications with responsive React interfaces, REST APIs, authentication, MongoDB and reusable backend services.", stack: "React · Node.js · Express · MongoDB" },
 ];
 
 const experience = {
@@ -95,7 +83,7 @@ function App() {
           <div className="hero-bottom">
             <p>Building intelligent products at the intersection of <b>software engineering</b>, <b>Generative AI</b> and <b>cloud</b>.</p>
             <button className="circle-arrow" onClick={() => go("about")} aria-label="Scroll to about"><ArrowDownRight /></button>
-            <div className="availability"><i /> OPEN TO WORK</div>
+            <a className="availability" href={`mailto:${profile.email}`}><i /> OPEN TO WORK <ArrowUpRight size={13} /></a>
           </div>
           <div className="hero-stamp">AS<br /><small>AI</small></div>
         </section>
@@ -104,25 +92,25 @@ function App() {
           <div className="section-label"><span>01</span><span>ABOUT</span></div>
           <div className="about-layout">
             <h2>I turn ideas into <em>useful systems.</em></h2>
-            <div className="about-copy"><p>I'm Anuj, an AI/ML and full-stack engineer focused on Generative AI, RAG, Agentic AI and production-ready web applications.</p><p>My work combines Python, modern LLM frameworks, cloud services and frontend engineering to build products that are practical, scalable and easy to use.</p><div className="facts"><span>MCA / 2025</span><span>BCA AI & ML / 2023</span><span>ORACLE GENAI CERTIFIED</span></div></div>
+            <div className="about-copy"><p>I'm Anuj, an AI/ML and full-stack engineer focused on Generative AI, RAG, Agentic AI and production-ready web applications.</p><p>My work combines Python, modern LLM frameworks, cloud services and frontend engineering to build products that are practical, scalable and easy to use.</p><div className="facts"><a href={profile.resume} download>MCA / 2025 <ExternalLink size={12} /></a><a href={profile.resume} download>BCA AI & ML / 2023 <ExternalLink size={12} /></a><a href={profile.resume} download>ORACLE GENAI CERTIFIED <ExternalLink size={12} /></a></div></div>
           </div>
         </section>
 
         <section id="skills" className="section-shell section-block">
           <div className="section-label"><span>02</span><span>SKILLS</span></div>
           <div className="section-heading-row"><h2>My <em>toolbox.</em></h2><p>Technologies I use to design, build, ship and improve digital products.</p></div>
-          <div className="skill-list">{skills.map(([no, name, type], i) => <motion.div className="skill-row" key={name} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .025 }}><span>{no}</span><strong>{name}</strong><small>{type}</small><ArrowUpRight size={17} /></motion.div>)}</div>
+          <div className="skill-list">{skills.map(([no, name, type], i) => <a className="skill-row" href={profile.github} target="_blank" rel="noreferrer" key={name}><span>{no}</span><strong>{name}</strong><small>{type}</small><ArrowUpRight size={17} /></a>)}</div>
         </section>
 
         <section id="projects" className="section-shell section-block">
           <div className="section-label"><span>03</span><span>SELECTED WORK</span></div>
           <div className="section-heading-row"><h2>Things I've <em>built.</em></h2><span className="project-count">03 PROJECTS</span></div>
-          <div className="project-grid">{projects.map((project, i) => <motion.article className="project-card" key={project.no} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .1 }}><div className="project-top"><span>{project.no}</span><ArrowUpRight /></div><p className="project-type">{project.type}</p><h3>{project.title}</h3><p className="project-text">{project.text}</p><div className="project-stack">{project.stack}</div></motion.article>)}</div>
+          <div className="project-grid">{projects.map((project, i) => <motion.a className="project-card" href={profile.github} target="_blank" rel="noreferrer" key={project.no} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .1 }}><div className="project-top"><span>{project.no}</span><ArrowUpRight /></div><p className="project-type">{project.type}</p><h3>{project.title}</h3><p className="project-text">{project.text}</p><div className="project-stack"><span>{project.stack}</span><span className="view-project">View on GitHub <ExternalLink size={14} /></span></div></motion.a>)}</div>
         </section>
 
         <section id="experience" className="section-shell section-block">
           <div className="section-label"><span>04</span><span>EXPERIENCE</span></div>
-          <div className="experience-card"><div><p className="eyebrow">{experience.period}</p><h2>{experience.role}</h2><h3>{experience.company}</h3></div><p>{experience.text}</p><div className="experience-mark">W.</div></div>
+          <a className="experience-card" href={profile.linkedin} target="_blank" rel="noreferrer"><div><p className="eyebrow">{experience.period}</p><h2>{experience.role}</h2><h3>{experience.company}</h3></div><p>{experience.text}</p><div className="experience-mark">W.</div></a>
         </section>
 
         <section id="contact" className="contact section-shell">
@@ -131,7 +119,7 @@ function App() {
         </section>
       </main>
 
-      <footer className="footer section-shell"><span>© {new Date().getFullYear()} ANUJ SHUKLA</span><span>AI / GENAI / SOFTWARE</span><span>BHOPAL · INDIA</span></footer>
+      <footer className="footer section-shell"><a href={profile.linkedin} target="_blank" rel="noreferrer">© {new Date().getFullYear()} ANUJ SHUKLA</a><a href={profile.github} target="_blank" rel="noreferrer">AI / GENAI / SOFTWARE</a><a href={`mailto:${profile.email}`}>BHOPAL · INDIA</a></footer>
     </div>
   );
 }
