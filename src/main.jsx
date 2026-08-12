@@ -1,53 +1,139 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Github, Linkedin, Mail, Download, Sparkles, BrainCircuit, Menu, X, ExternalLink } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Download, Github, Linkedin, Mail, Menu, X, ExternalLink } from "lucide-react";
 import "./styles.css";
 
 const profile = {
   name: "Anuj Shukla",
-  role: "AI/ML & Full-Stack Engineer",
-  intro: "I build production-ready AI systems, RAG pipelines, full-stack applications, and cloud-native solutions with Python, LLMs, and modern DevOps practices.",
+  role: "AI / GenAI Engineer",
+  location: "Bhopal, India",
   email: "anuj.shukla.bpl1@gmail.com",
   linkedin: "https://www.linkedin.com/in/anuj-shukla-988842196/",
   github: "https://github.com/ArtificialIntelligence-992",
-  resume: "/Anuj_Shukla_Resume.pdf"
+  resume: "/Anuj_Shukla_Resume.pdf",
 };
 
-const skills = ["Python", "Generative AI", "LLMs", "RAG", "LangChain", "LangGraph", "Azure OpenAI", "Azure AI Search", "FastAPI", "React.js", "Node.js", "Express", "MongoDB", "SQL", "Docker", "Git", "GitHub", "CI/CD", "Hugging Face", "ChromaDB", "FAISS", "BM25", "Ragas", "LangSmith", "Langfuse", "Prompt Engineering", "LLMOps", "AWS"];
-
-const projects = [
-  { number: "01", title: "ResearchMind AI", tag: "LangGraph • RAG • Agentic AI", description: "A 5-agent LangGraph research system using Planner, parallel WebSearch + RAG, Analyst and Writer stages, reducing end-to-end research time from hours to under 60 seconds.", stack: ["LangGraph", "LangChain", "ChromaDB", "FastAPI", "Ragas"] },
-  { number: "02", title: "Document AI Agent", tag: "RAG • Hybrid Search • LLMOps", description: "A production-grade document agent using BM25 + semantic retrieval, CrossEncoder re-ranking, ChromaDB and LangSmith tracing for observable AI workflows.", stack: ["Python", "LangGraph", "BM25", "ChromaDB"] },
-  { number: "03", title: "MERN Applications", tag: "React • Node • MongoDB", description: "Full-stack applications including an e-commerce platform, Airbnb clone, Food and Quote apps, with secure authentication, REST APIs and dynamic React interfaces.", stack: ["React", "Node.js", "Express", "MongoDB"] }
+const skills = [
+  ["01", "Python", "Backend / AI"], ["02", "Generative AI", "LLMs / Agents"], ["03", "RAG", "Retrieval"],
+  ["04", "LangChain", "AI Framework"], ["05", "LangGraph", "Agentic AI"], ["06", "Azure OpenAI", "Cloud AI"],
+  ["07", "FastAPI", "APIs"], ["08", "React.js", "Frontend"], ["09", "Node.js", "Backend"],
+  ["10", "MongoDB", "Database"], ["11", "SQL", "Database"], ["12", "Docker", "DevOps"],
+  ["13", "Git / GitHub", "Version Control"], ["14", "LLMOps", "AI Operations"], ["15", "Hugging Face", "ML"],
 ];
 
-const experience = [{ company: "Wipro", role: "Associate — Generative AI & LLMOps Engineer", period: "Sep 2025 — Feb 2026", text: "Deployed and maintained cloud-based RAG pipelines on Azure, hardened LLM inference APIs with FastAPI security controls, and built production-grade Agentic AI systems with LangGraph, hybrid retrieval, ChromaDB, LangSmith, and Ragas." }];
+const projects = [
+  {
+    no: "01", title: "ResearchMind AI", type: "Agentic Research Platform",
+    text: "A multi-agent research system built with LangGraph, combining planning, web search, RAG, analysis and writing into one automated workflow.",
+    stack: "LangGraph · LangChain · ChromaDB · FastAPI · Ragas",
+  },
+  {
+    no: "02", title: "Document AI Agent", type: "RAG / LLMOps",
+    text: "A production-focused document assistant using hybrid retrieval, semantic search, re-ranking, observability and evaluation for reliable answers.",
+    stack: "Python · BM25 · ChromaDB · LangSmith · CrossEncoder",
+  },
+  {
+    no: "03", title: "MERN Applications", type: "Full-Stack Development",
+    text: "A collection of full-stack applications with responsive React interfaces, REST APIs, authentication, MongoDB and reusable backend services.",
+    stack: "React · Node.js · Express · MongoDB",
+  },
+];
 
-function Section({ id, eyebrow, title, children }) { return <section id={id} className="section"><div className="section-head"><span>{eyebrow}</span><h2>{title}</h2></div>{children}</section>; }
+const experience = {
+  company: "Wipro",
+  role: "Associate — Generative AI / LLMOps",
+  period: "2025 — 2026",
+  text: "Worked with production-oriented AI workflows, cloud-based RAG pipelines, FastAPI services and modern LLM tooling, collaborating across teams to build and maintain scalable solutions.",
+};
 
 function App() {
-  const [open, setOpen] = React.useState(false);
-  const go = (id) => { setOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); };
-  return <div className="app"><div className="noise" />
-    <nav className="nav"><button className="brand" onClick={() => go("home")}>AS<span>.</span></button>
-      <div className={`nav-links ${open ? "open" : ""}`}>{["about", "skills", "work", "experience", "contact"].map(id => <button key={id} onClick={() => go(id)}>{id}</button>)}<a href={profile.resume} download className="nav-resume">Resume <Download size={14} /></a></div>
-      <button className="menu" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X /> : <Menu />}</button>
-    </nav>
-    <main>
-      <section id="home" className="hero"><div className="hero-grid" />
-        <motion.div className="hero-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }}>
-          <div className="availability"><i /> Available for opportunities</div><p className="kicker">Hello, I'm</p><h1>{profile.name}</h1><h2>{profile.role}</h2><p className="lead">{profile.intro}</p>
-          <div className="hero-actions"><button className="primary" onClick={() => go("work")}>Explore my work <ArrowUpRight size={18} /></button><a className="secondary" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={16} /></a></div>
-        </motion.div>
-        <motion.div className="orb-wrap" initial={{ opacity: 0, scale: .85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: .15 }}><div className="orb"><div className="orb-core"><BrainCircuit size={58} /></div><span className="orbit orbit-a" /><span className="orbit orbit-b" /><span className="orbit orbit-c" /></div></motion.div>
-      </section>
-      <Section id="about" eyebrow="01 / ABOUT" title="Building with intelligence in mind."><div className="about-grid"><p className="big-copy">I'm an AI/ML and full-stack engineer with production experience in Generative AI, RAG, cloud deployment and modern web development.</p><div className="about-card"><Sparkles size={22} /><p>My focus sits at the intersection of software engineering, Agentic AI, LLMOps and cloud-native application development.</p></div></div></Section>
-      <Section id="skills" eyebrow="02 / TOOLKIT" title="Technologies I work with."><div className="skill-grid">{skills.map((skill, i) => <motion.div className="skill" key={skill} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .025 }}><span>{String(i + 1).padStart(2, "0")}</span><b>{skill}</b></motion.div>)}</div></Section>
-      <Section id="work" eyebrow="03 / SELECTED WORK" title="Projects with a purpose."><div className="projects">{projects.map(p => <motion.article className="project" key={p.number} whileHover={{ y: -6 }} transition={{ type: "spring", stiffness: 260, damping: 20 }}><div className="project-top"><span>{p.number}</span><ArrowUpRight size={20} /></div><p className="project-tag">{p.tag}</p><h3>{p.title}</h3><p>{p.description}</p><div className="chips">{p.stack.map(s => <span key={s}>{s}</span>)}</div></motion.article>)}</div></Section>
-      <Section id="experience" eyebrow="04 / EXPERIENCE" title="Where I've contributed."><div className="timeline">{experience.map(e => <article className="timeline-item" key={e.company}><div className="timeline-dot" /><div><p className="muted">{e.period}</p><h3>{e.role}</h3><h4>{e.company}</h4><p>{e.text}</p></div></article>)}</div><div className="education"><div><span>Education</span><b>MCA — 79.20%</b><small>Rajiv Gandhi Proudyogiki Vishwavidyalaya • 2025</small></div><div><span>Education</span><b>BCA — AI & Data Analytics • 85%</b><small>LNCT University, Bhopal • 2023</small></div><div><span>Certification</span><b>Oracle Cloud Infrastructure 2025 Generative AI Professional</b><small>Oracle • Jul 2025</small></div></div></Section>
-      <section id="contact" className="contact"><div><p className="kicker">05 / CONTACT</p><h2>Let's build something<br /><em>intelligent.</em></h2><p className="contact-copy">Open to AI, GenAI and software engineering opportunities across India.</p></div><div className="contact-actions"><a className="primary" href={`mailto:${profile.email}`}><Mail size={18} /> Email me</a><a href={profile.github} target="_blank" rel="noreferrer"><Github /> GitHub</a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin /> LinkedIn</a></div></section>
-    </main><footer><span>© {new Date().getFullYear()} Anuj Shukla</span><span>Designed & built with React.</span></footer>
-  </div>;
+  const [menu, setMenu] = useState(false);
+  const [active, setActive] = useState("home");
+
+  useEffect(() => {
+    const ids = ["home", "about", "skills", "projects", "experience", "contact"];
+    const onScroll = () => {
+      const current = ids.find((id) => {
+        const el = document.getElementById(id);
+        return el && window.scrollY >= el.offsetTop - 180 && window.scrollY < el.offsetTop + el.offsetHeight - 180;
+      });
+      if (current) setActive(current);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const go = (id) => {
+    setMenu(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <div className="site">
+      <header className="topbar">
+        <button className="wordmark" onClick={() => go("home")}>ANUJ<span>.</span></button>
+        <nav className={menu ? "nav open" : "nav"}>
+          {["home", "about", "skills", "projects", "experience", "contact"].map((id) => (
+            <button className={active === id ? "active" : ""} key={id} onClick={() => go(id)}>{id}</button>
+          ))}
+          <a href={profile.resume} download className="resume-link">Resume <Download size={14} /></a>
+        </nav>
+        <button className="menu-button" onClick={() => setMenu(!menu)} aria-label="Toggle navigation">{menu ? <X /> : <Menu />}</button>
+      </header>
+
+      <main>
+        <section id="home" className="hero section-shell">
+          <div className="hero-meta"><span>PORTFOLIO / 2026</span><span>{profile.location}</span></div>
+          <div className="hero-title-wrap">
+            <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>HELLO, I'M</motion.p>
+            <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }}>{profile.name}</motion.h1>
+            <motion.div className="hero-role" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .15 }}>
+              <span>AI / GENAI ENGINEER</span><span className="slash">/</span><span>FULL-STACK DEVELOPER</span>
+            </motion.div>
+          </div>
+          <div className="hero-bottom">
+            <p>Building intelligent products at the intersection of <b>software engineering</b>, <b>Generative AI</b> and <b>cloud</b>.</p>
+            <button className="circle-arrow" onClick={() => go("about")} aria-label="Scroll to about"><ArrowDownRight /></button>
+            <div className="availability"><i /> OPEN TO WORK</div>
+          </div>
+          <div className="hero-stamp">AS<br /><small>AI</small></div>
+        </section>
+
+        <section id="about" className="section-shell section-block">
+          <div className="section-label"><span>01</span><span>ABOUT</span></div>
+          <div className="about-layout">
+            <h2>I turn ideas into <em>useful systems.</em></h2>
+            <div className="about-copy"><p>I'm Anuj, an AI/ML and full-stack engineer focused on Generative AI, RAG, Agentic AI and production-ready web applications.</p><p>My work combines Python, modern LLM frameworks, cloud services and frontend engineering to build products that are practical, scalable and easy to use.</p><div className="facts"><span>MCA / 2025</span><span>BCA AI & ML / 2023</span><span>ORACLE GENAI CERTIFIED</span></div></div>
+          </div>
+        </section>
+
+        <section id="skills" className="section-shell section-block">
+          <div className="section-label"><span>02</span><span>SKILLS</span></div>
+          <div className="section-heading-row"><h2>My <em>toolbox.</em></h2><p>Technologies I use to design, build, ship and improve digital products.</p></div>
+          <div className="skill-list">{skills.map(([no, name, type], i) => <motion.div className="skill-row" key={name} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .025 }}><span>{no}</span><strong>{name}</strong><small>{type}</small><ArrowUpRight size={17} /></motion.div>)}</div>
+        </section>
+
+        <section id="projects" className="section-shell section-block">
+          <div className="section-label"><span>03</span><span>SELECTED WORK</span></div>
+          <div className="section-heading-row"><h2>Things I've <em>built.</em></h2><span className="project-count">03 PROJECTS</span></div>
+          <div className="project-grid">{projects.map((project, i) => <motion.article className="project-card" key={project.no} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .1 }}><div className="project-top"><span>{project.no}</span><ArrowUpRight /></div><p className="project-type">{project.type}</p><h3>{project.title}</h3><p className="project-text">{project.text}</p><div className="project-stack">{project.stack}</div></motion.article>)}</div>
+        </section>
+
+        <section id="experience" className="section-shell section-block">
+          <div className="section-label"><span>04</span><span>EXPERIENCE</span></div>
+          <div className="experience-card"><div><p className="eyebrow">{experience.period}</p><h2>{experience.role}</h2><h3>{experience.company}</h3></div><p>{experience.text}</p><div className="experience-mark">W.</div></div>
+        </section>
+
+        <section id="contact" className="contact section-shell">
+          <div className="section-label"><span>05</span><span>CONTACT</span></div>
+          <div className="contact-inner"><h2>Let's make<br /><em>something smart.</em></h2><div><p>Have an opportunity, project or idea? I'd love to hear about it.</p><a className="email" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight /></a><div className="socials"><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn</a><a href={profile.github} target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a><a href={profile.resume} download><Download size={17} /> Download CV</a></div></div></div>
+        </section>
+      </main>
+
+      <footer className="footer section-shell"><span>© {new Date().getFullYear()} ANUJ SHUKLA</span><span>AI / GENAI / SOFTWARE</span><span>BHOPAL · INDIA</span></footer>
+    </div>
+  );
 }
+
 createRoot(document.getElementById("root")).render(<App />);
